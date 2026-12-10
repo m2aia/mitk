@@ -30,6 +30,7 @@ set(CPP_FILES
   Algorithms/mitkShowSegmentationAsSmoothedSurface.cpp
   Algorithms/mitkShowSegmentationAsSurface.cpp
   Algorithms/mitkSurfaceStampImageFilter.cpp
+  Algorithms/mitkTPointSegmentationFilter.cpp
   Algorithms/mitkVtkImageOverwrite.cpp
   Controllers/mitkSegmentationInterpolationController.cpp
   Controllers/mitkSegmentationModuleActivator.cpp
@@ -65,6 +66,7 @@ set(CPP_FILES
   Interactions/mitkSegTool2D.cpp
   Interactions/mitkSegWithPreviewTool.cpp
   Interactions/mitkSubtractContourTool.cpp
+  Interactions/mitkTPointTool3D.cpp
   Interactions/mitkTool.cpp
   Interactions/mitkToolCommand.cpp
   Interactions/mitkLabelSelectionTool.cpp
@@ -99,6 +101,7 @@ set(RESOURCE_FILES
   Subtract.svg
   Subtract_Cursor.svg
   Threshold.svg
+  TPoint.svg
   ULThreshold.svg
   Wipe.svg
   Wipe_Cursor.svg

@@ -8,6 +8,8 @@ set(MODULE_TESTS
   mitkToolManagerProviderTest.cpp
   mitkManualSegmentationToSurfaceFilterTest.cpp #new cpp unit style
   mitkToolInteractionTest.cpp
+  mitkTPointSegmentationFilterTest.cpp
+  mitkTPointTool3DTest.cpp
 )
 
 set(MODULE_CUSTOM_TESTS
