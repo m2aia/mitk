@@ -17,6 +17,7 @@ set(CPP_FILES
   QmitkPaintbrushToolGUI.cpp
   QmitkPickingToolGUI.cpp
   QmitkSlicesInterpolator.cpp
+  QmitkTPointTool3DGUI.cpp
   QmitkToolGUI.cpp
   QmitkToolGUIArea.cpp
   QmitkToolSelectionBox.cpp
@@ -51,6 +52,7 @@ set(UI_FILES
   QmitkGrowCutToolWidgetControls.ui
   QmitkOtsuToolWidgetControls.ui
   QmitkSurfaceStampWidgetGUIControls.ui
+  QmitkTPointToolWidgetControls.ui
   QmitkEditableContourToolGUIControls.ui
   QmitkSegmentationTaskListWidget.ui
   QmitkMultiLabelInspectorControls.ui

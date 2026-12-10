@@ -7,3 +7,7 @@ mitkAddCustomModuleTest(QmitkMultiLabelTreeModelTest QmitkMultiLabelTreeModelTes
 mitkAddCustomModuleTest(QmitkMultiLabelSelectionLabelTest QmitkMultiLabelSelectionLabelTest
   -platform minimal
 )
+
+mitkAddCustomModuleTest(QmitkTPointTool3DGUITest QmitkTPointTool3DGUITest
+  -platform minimal
+)
