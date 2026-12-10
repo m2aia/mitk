@@ -602,6 +602,26 @@ then be divided into different regions. The more regions you define the longer t
 
 \imageMacro{QmitkSegmentation_3DOtsuTool.png,"3D Otsu tool",16.00}
 
+\subsection org_mitk_views_segmentation3dtpointtool 3D T-Point tool
+
+The 3D T-Point tool creates a binary mask of the bright pixels of an image with an automatically computed threshold. It is meant for images whose histogram has one dominant peak,
+for example a large homogeneous background with small bright structures such as amyloid plaques in an ion image. Otsu's method assumes two comparably populated classes and often places the threshold poorly in that situation.
+The T-Point method (Coudray, Buessler and Urban, Pattern Recognition Letters 31(9), 2010) approximates the histogram from its peak to the brightest bin with two straight lines
+and puts the threshold at the first bin after the point where the steep descent from the peak turns into the flat tail. The tool follows the <tt>tpoint()</tt> function of the R package PlaquePicker (Enzlein et al., 2020),
+so masks agree with analyses done there. Pixels with the value zero, which mark pixels without signal in mass spectrometry images, are ignored when computing the threshold.
+
+Settings:
+- <b>Region</b>: restricts the threshold computation, the mask and the background label to a label of the current segmentation, e.g. a tissue region. Pixels outside are ignored.
+- <b>Dilation (pixels)</b>: grows the mask in-plane by this many pixels with a diamond-shaped neighborhood. A value of 1 corresponds to a 3x3 diamond kernel. The mask stays inside the region.
+- <b>Add background label</b>: adds a second label with the region pixels that are not part of the (dilated) mask, e.g. to compare plaque and non-plaque intensities.
+- <b>Histogram bins</b>: the number of equal-width bins between the smallest and largest non-zero intensity. PlaquePicker uses 500. Its bin edges are rounded by R, so thresholds can differ slightly.
+- <b>Use least-squares fit error</b>: PlaquePicker measures the error of each line fit with a term that deviates from the least-squares residual. By default the tool uses PlaquePicker's measure to reproduce its masks;
+  check this option to use the least-squares residual instead, which can give a markedly different threshold.
+
+Click <b>Preview</b> to compute the mask. The computed threshold and the number of mask pixels relative to the region are shown above the button.
+If the histogram tail is fitted best by a single line, no threshold is found and the mask stays empty, as in PlaquePicker.
+To work with individual objects of the mask afterwards, use the Picking tool or, in M²aia, the Connected Components view.
+
 \subsection org_mitk_views_segmentation3dgrowcuttool 3D GrowCut tool
 
 The 3D GrowCut tool uses previously created segmentation labels (e.g. by the "Add"-tool) stored in the segmentation layer 0.
